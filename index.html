@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sustainable Intelligent Built Environment | The University of Alabama</title>
+  <meta name="description" content="The Sustainable Intelligent Built Environment lab at The University of Alabama.">
+  <style>
+    :root {
+      --ink: #242021;
+      --muted: #5c5356;
+      --crimson: #8d1436;
+      --dark: #5f0c27;
+      --rule: #ddd2d6;
+      --wash: #f8f3f4;
+      --white: #fff;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
+    h1 { font-size: clamp(2.5rem, 2.05rem + 3vw, 5.05rem); letter-spacing: -.048em; }
+    h2 { font-size: clamp(2.1rem, 1.6rem + 2vw, 3.35rem); letter-spacing: -.04em; }
+    h3 { font-size: 1.47rem; letter-spacing: -.02em; }
+    a { color: var(--crimson); text-underline-offset: .23em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--crimson); outline-offset: 4px; }
+    [id] { scroll-margin-top: 1.5rem; }
+    .wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      z-index: 2;
+      top: .5rem;
+      left: .5rem;
+      transform: translateY(-160%);
+      background: var(--white);
+      padding: .6rem 1rem;
+    }
+    .skip:focus { transform: none; }
+
+    .masthead { border-top: .35rem solid var(--crimson); border-bottom: 1px solid var(--rule); }
+    .masthead .wrap, footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem 2rem;
+      padding-block: .9rem;
+    }
+    .wordmark { color: var(--crimson); font-family: var(--serif); font-size: 1.4rem; font-weight: 700; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .15rem 1.3rem; list-style: none; margin: 0; padding: 0; }
+    nav a { display: inline-block; padding-block: .4rem; color: var(--ink); font-size: .95rem; font-weight: 600; }
+    .masthead a:not(:hover) { text-decoration: none; }
+
+    .hero { background: var(--wash); border-bottom: 1px solid var(--rule); }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5.5rem);
+      padding-block: clamp(3rem, 7vw, 6rem);
+    }
+    .affiliation { color: var(--crimson); font-size: .9rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .hero h1 { margin-block: .85rem 1.2rem; }
+    .summary { max-width: 41ch; font-size: clamp(1.06rem, 1.01rem + .3vw, 1.22rem); color: var(--muted); }
+    .button {
+      display: inline-block;
+      margin-top: 1.4rem;
+      background: var(--crimson);
+      color: var(--white);
+      padding: .65rem 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--dark); }
+
+    /* Architectural study drawn with CSS to keep the website in one file. */
+    .architecture {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      aspect-ratio: 11 / 10;
+      background:
+        linear-gradient(145deg, transparent 35%, #5f0c27a6),
+        repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #ffffff21 calc(10% - 1px) 10%),
+        repeating-linear-gradient(0deg, transparent 0 calc(10% - 1px), #ffffff21 calc(10% - 1px) 10%),
+        #a02448;
+    }
+    .building-shell {
+      position: absolute;
+      inset: 12% 12% 11%;
+      background: #edd5db;
+      clip-path: polygon(0 45%, 61% 0, 100% 29%, 100% 73%, 61% 100%, 0 62%);
+    }
+    .facade { position: absolute; inset: 0; }
+    .facade-front {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 7.5%, #5f0c2766 7.5% 8.1%),
+        repeating-linear-gradient(155deg, transparent 0 10%, #fff9 10% 10.5%),
+        linear-gradient(145deg, #fee8ed, #cc879a);
+      clip-path: polygon(0 45%, 61% 21%, 61% 100%, 0 62%);
+    }
+    .facade-side {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 7.5%, #fff8 7.5% 8.1%),
+        repeating-linear-gradient(22deg, transparent 0 9%, #f2c6d2 9% 9.6%),
+        linear-gradient(135deg, #e5b5c2, #9c4560);
+      clip-path: polygon(61% 21%, 100% 29%, 100% 73%, 61% 100%);
+    }
+
+    .section { padding-block: clamp(3rem, 6vw, 5.25rem); }
+    .section.alt { background: var(--wash); border-block: 1px solid var(--rule); }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem 3.5rem; }
+    .section h2 { color: var(--dark); }
+    .section-content > p { color: var(--muted); max-width: 55ch; }
+    .entries { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+    .entries li { padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+    .entries p { margin-top: .32rem; color: var(--muted); }
+    details { margin-top: .5rem; }
+    summary { cursor: pointer; width: fit-content; color: var(--crimson); }
+    pre { white-space: pre-wrap; background: var(--white); border: 1px solid var(--rule); padding: 1rem; }
+    footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 48rem) {
+      .hero-inner, .section-grid { grid-template-columns: minmax(0, 1fr); }
+      .architecture { max-width: 34rem; aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 32rem) {
+      .wrap { width: calc(100% - 2rem); }
+      nav ul { gap: .05rem .85rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="wordmark" href="#top" aria-label="SIBE Lab home">SIBE Lab</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#people">People</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="lab-name">
+      <div class="wrap hero-inner">
+        <div>
+          <a class="affiliation" href="https://www.ua.edu/">The University of Alabama</a>
+          <h1 id="lab-name">Sustainable Intelligent Built Environment</h1>
+          <!-- EDIT: Review this proposed mission line for your lab. -->
+          <p class="summary">How can we design and operate buildings that use fewer resources and respond better to the people who use them?</p>
+          <a class="button" href="#research">Explore our research</a>
+        </div>
+        <div class="architecture" aria-hidden="true">
+          <div class="building-shell">
+            <div class="facade facade-front"></div>
+            <div class="facade facade-side"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-heading">
+      <div class="wrap section-grid">
+        <h2 id="research-heading">Research</h2>
+        <div class="section-content">
+          <!-- EDIT: These are proposed themes based on your lab name. Replace or revise each item to match your work. -->
+          <ul class="entries">
+            <li>
+              <h3>Building performance</h3>
+              <p>How can design and operations reduce energy use while maintaining indoor comfort?</p>
+            </li>
+            <li>
+              <h3>Intelligent building systems</h3>
+              <p>How can building data inform decisions about how spaces are used and managed?</p>
+            </li>
+            <li>
+              <h3>Sustainable design</h3>
+              <p>How can we evaluate resource use and environmental impacts over a building’s life?</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="publications" aria-labelledby="publications-heading">
+      <div class="wrap section-grid">
+        <h2 id="publications-heading">Publications</h2>
+        <div class="section-content">
+          <p>Publication details will be added here.</p>
+          <!-- EDIT: Replace the paragraph above with a list like this. Copy a list item for each paper.
+          <ul class="entries">
+            <li>
+              <h3><a href="DOI_LINK">Paper title</a></h3>
+              <p>Authors · Journal or conference · Year</p>
+              <details>
+                <summary>BibTeX</summary>
+                <pre><code>Paste the BibTeX citation here.</code></pre>
+              </details>
+            </li>
+          </ul>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="people" aria-labelledby="people-heading">
+      <div class="wrap section-grid">
+        <h2 id="people-heading">People</h2>
+        <div class="section-content">
+          <p>Lab member profiles will be added here.</p>
+          <!-- EDIT: Replace the paragraph above with a list like this.
+          <ul class="entries">
+            <li>
+              <h3>Full name</h3>
+              <p>Lab role · Research interests</p>
+            </li>
+          </ul>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap section-grid">
+        <h2 id="contact-heading">Contact</h2>
+        <div class="section-content">
+          <p><a href="https://www.ua.edu/">The University of Alabama</a><br>Tuscaloosa, Alabama</p>
+          <!-- EDIT: Add your department, office, and public email or faculty profile link. -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Sustainable Intelligent Built Environment · The University of Alabama</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
